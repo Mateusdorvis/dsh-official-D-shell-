@@ -1,28 +1,54 @@
-# dsh-official-D-shell-
-Official repository of the Dsh (D-Shell) project
-1. What is D-Shell?
-
-2. What is the goal of D-Shell?
-
-3. Why does it exist?
-
-4. Why use this shell when other shells already exist?
-
-5. Examples and explanations
-
 What is D-Shell?
 
-D-Shell is an experimental task automation software designed for Linux systems and some BSD systems.
-
-What is the goal of D-Shell?
-
-The goal of this software is to automate basic tasks in a structured and predictable way on the systems it supports.
+What is the purpose of D-Shell?
 
 Why does it exist?
 
-D-Shell exists because traditional shells sometimes produce error messages that are difficult to understand. Messages such as syntax error near token X are poor error messages because they neither explain the reason behind the error nor provide any hints about what caused it. Beginners often struggle with this kind of feedback.
+Why use this shell when there are already other shells on the market?
 
-D-Shell has a distinctive feature: it explains why an error occurred and highlights where the error started.
+Examples and explanations
+
+«WARNING
+
+This project is still under development. You can already execute simple commands, but task management, pipelines, redirections, and some interactive programs may cause the shell to malfunction.»
+
+Installation and usage
+
+To use D-Shell, you must extract one of the available archives according to your processor architecture:
+
+- "dsh32.tar.gz" — for processors using the x86 architecture (32-bit).
+- "dsh64.tar.gz" — for processors using the x64 architecture (64-bit).
+- "dsha64.tar" — for processors using the ARM64 architecture.
+
+Note: All three binary packages are intended exclusively for Linux systems.
+
+After extracting the archive, simply execute the binary directly from the directory where it was extracted, as shown in the examples below:
+
+./dsh off
+
+Starts the command-line mode with verbose output disabled.
+
+./dsh file off
+
+Executes a script with verbose output disabled.
+
+---
+
+1. What is D-Shell?
+
+D-Shell is experimental task automation software designed for Linux and some BSD systems.
+
+2. What is the purpose of D-Shell?
+
+The purpose of this software is to automate basic tasks in a structured and predictable way on supported systems.
+
+3. Why does it exist?
+
+D-Shell exists because traditional shells sometimes produce error messages that are difficult to understand.
+
+Errors such as "syntax error near token X" are poor error messages because they neither explain the cause of the problem nor provide hints about what went wrong. Beginners, in particular, often struggle with this kind of feedback.
+
+D-Shell has a different approach: it explains the reason for an error and highlights exactly where the error begins.
 
 Compare the following examples:
 
@@ -30,23 +56,30 @@ Bash:
 
 echo )
 
+Output:
+
 syntax error near token ')'
 
 D-Shell:
 
 echo )
 
--dsh: unexpected token ): requires a '(' before.
+Output:
 
+-dsh: unexpected token ): requires a '(' before.
 -dsh: echo ->)<-
 
-Why use this shell when other shells already exist?
+The second message identifies the unexpected token, explains what is missing, and highlights the location of the problem.
 
-This shell is intended for those who want to write automation scripts in a structured and predictable way.
+4. Why use this shell when there are already other shells on the market?
 
-Examples and explanations
+D-Shell is intended for users who want to write automation scripts in a more structured and predictable way.
 
-1. Simple conditional
+It offers an alternative approach to shell scripting, with explicit syntax rules and more informative error messages.
+
+5. Examples and explanations
+
+5.1 Simple conditional
 
 Bash:
 
@@ -60,47 +93,43 @@ if (5==5)
     print yes
 end
 
-In D-Shell, the if keyword must always be followed by () containing the condition, then the command, and finally end to close the block.
+In D-Shell, after the "if" keyword, you must always use "()" to enclose the condition, followed by the command and the "end" keyword to close the block.
 
-The == operator checks whether the two values are equal.
+The "==" operator checks whether both values are equal.
 
-2. Variable declaration and expansion
+5.2 Variable declaration and expansion
 
 Bash:
 
 name='Jack'
 age=18
-
 echo $age $name
 
 D-Shell:
 
 set name 'Jack'
 set age 18
-
 print $age $name
 
 Note:
 
-In Bash/sh (Bourne Shell), if $VAR does not exist, the interpreter replaces it with an empty value.
+In Bash/sh (Bourne Shell), if a variable such as "$VAR" does not exist, the interpreter replaces it with an empty value.
 
-In D-Shell, this behavior only occurs with conditional expansions using ?VAR.
+In D-Shell, this behavior occurs only with conditional expansions using "?VAR".
 
-For example:
+Example:
 
 Bash/sh:
 
-echo $NON_EXISTENT_VAR
-# Output:
+echo $VAR_DOES_NOT_EXIST
 
 D-Shell:
 
-print ?NON_EXISTENT_VAR
-# Output:
+print ?VAR_DOES_NOT_EXIST
 
-3. For loop
+Both examples produce empty output when the variable does not exist.
 
-A loop is used to repeat a set of commands.
+5.3 For loop (iteration)
 
 Bash/sh:
 
@@ -110,7 +139,7 @@ done
 
 D-Shell:
 
-D-Shell does not have a for loop. Instead, it uses foreach.
+D-Shell does not use "for"; instead, it provides "foreach".
 
 foreach (fruit; kiwi watermelon apple)
     print $fruit
@@ -118,13 +147,17 @@ end
 
 Note:
 
-After the foreach keyword, the expected syntax is:
+After the "foreach" keyword, you must provide:
 
-(IDENTIFIER_NAME; elements) + commands + end
+"(IDENTIFIER_NAME; elements)"
 
-The foreach loop also supports index enumeration and map iteration.
+The block is then followed by the commands to execute and the "end" keyword.
 
-For example:
+"foreach" also supports index enumeration and map iteration.
+
+Examples:
+
+Map declaration:
 
 set mapa {
     "cidade": "Porto Alegre",
@@ -132,19 +165,19 @@ set mapa {
     "nome": "Ana Carolina dos Santos"
 }
 
+Map iteration:
+
 foreach (chave, valor; $mapa)
-    print "chave:$chave, valor:$valor"
+    print "key:$chave, value:$valor"
 end
 
-Enumerating indexes:
+Index enumeration:
 
 foreach (index fruit; kiwi watermelon apple)
     print $index $fruit
 end
 
-4. While loop
-
-A loop used to repeat commands while a condition remains true.
+5.4 While loop (repetition)
 
 Bash/sh:
 
@@ -161,16 +194,18 @@ set numero = 0
 
 while ($numero<10)
     print $numero
-    numero++ # or set numero = ?($numero + 1)
+    chset numero++
+    # Alternatively:
+    # set numero = ?($numero + 1)
 end
 
 Note:
 
-$(()) and ?() are used to perform mathematical or conditional operations in D-Shell.
+"$(())" or "?()" can be used to perform arithmetic or conditional operations in D-Shell.
 
-The < operator, in a conditional context, checks whether the left-hand value is smaller than the right-hand value.
+Within a conditional expression, the "<" operator compares whether the left-hand value is less than the right-hand value.
 
-5. Declaring a function with parameters
+5.5 Declaring a function with parameters
 
 Bash/sh:
 
@@ -192,11 +227,11 @@ soma 5 6 # Function call
 
 Note:
 
-When a function declares parameters, the interpreter expects the number of supplied arguments to match the number of declared parameters.
+When a function declares parameters, the interpreter expects the number of arguments provided during the function call to match the number of declared parameters.
 
-6. Switch-case
+5.6 Switch-case
 
-Bash/sh supports case statements.
+Bash/sh also provides "case" statements.
 
 Bash/sh:
 
@@ -214,7 +249,8 @@ set numero = 80
 switch ($numero)
     case 80:
         print yes
-
     default:
         print none
 end
+
+D-Shell uses "switch", "case", and "default" to organize multiple possible execution paths.

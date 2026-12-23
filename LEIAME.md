@@ -1,120 +1,237 @@
-O que é D-Shell.
-Qual objetivo do D-shell.
-O porquê ele existe.
-Porquê o uso desta shell sendo que já existem outras no mercado.
-Exemplos e explicação.
- 
 O que é D-Shell?
-D-Shell é um software de automação de tarefas experimental para sistemas Linux e alguns BSD.
-Qual objetivo do D-shell?
-O objetivo deste software é automatizar tarefas básicas de forma estruturada e previsível para sistemas que o mesmo suporta.
-O porquê ele existe? 
-D-Shell existe, pois shells tradicionais lançam alguns erros que não são entendíveis. Erros como “syntax error near token X” é uma péssima mensagem de erro, porque não explica e nem dá dicas sobre a razão daquele erro, e para quem é iniciante acaba enfrentando essa dificuldade. O D-shell tem um diferencial, já que informa o motivo do erro e ainda marca onde o erro começou. Compare os dois exemplos:
-echo ) 
-syntax error near token ‘)’
-dsh:
-echo )
--dsh: unexpected token ): requires a ‘(‘  before. 
--dsh: echo ->)<-
-Porquê o uso desta shell sendo que já existem outras no mercado?
-O uso desta shell é para àqueles que desejam escrever seus scripts de automação de forma estruturada e previsível. 
-Exemplos e explicação 
 
-Condicional simples 
-bash: 
+- Qual é o objetivo do D-Shell?
+- Por que ele existe?
+- Por que utilizar esta shell se já existem outras no mercado?
+- Exemplos e explicações.
+
+AVISO
+
+O projeto ainda está em fase de desenvolvimento. Já é possível executar comandos simples, mas o gerenciamento de tarefas, pipelines, redirecionamentos e alguns programas interativos podem causar problemas ou até interromper o funcionamento da shell.
+
+Instalação e utilização
+
+Para utilizar o D-Shell, é necessário descompactar um dos arquivos disponíveis, de acordo com a arquitetura do seu processador:
+
+- "dsh32.tar.gz" — para processadores que utilizam a arquitetura x86.
+- "dsh64.tar.gz" — para processadores que utilizam a arquitetura x64.
+- "dsha64.tar" — para processadores que utilizam a arquitetura ARM64.
+
+Observação: Os três arquivos contendo os binários são destinados exclusivamente a sistemas Linux.
+
+Após descompactar o arquivo, basta executar o binário diretamente pelo diretório onde ele foi extraído, conforme os exemplos abaixo:
+
+./dsh off
+
+Inicia diretamente o modo de linha de comando, com o modo verboso desativado.
+
+./dsh file off
+
+Executa um script com o modo verboso desativado.
+
+O que é D-Shell?
+
+D-Shell é um software experimental de automação de tarefas para sistemas Linux e alguns BSD.
+
+Qual é o objetivo do D-Shell?
+
+O objetivo deste software é automatizar tarefas básicas de forma estruturada e previsível nos sistemas que ele suporta.
+
+Por que ele existe?
+
+O D-Shell existe porque shells tradicionais apresentam, em algumas situações, mensagens de erro difíceis de compreender.
+
+Mensagens como "syntax error near token X" são pouco esclarecedoras, pois não explicam nem fornecem dicas sobre a causa do erro. Para quem está começando, esse tipo de situação pode representar uma dificuldade adicional.
+
+O D-Shell apresenta uma abordagem diferente: informa o motivo do erro e também indica exatamente onde ele começou.
+
+Compare os dois exemplos:
+
+Bash:
+
+echo )
+
+Saída:
+
+syntax error near token ')'
+
+D-Shell:
+
+echo )
+
+Saída:
+
+-dsh: unexpected token ): requires a '(' before.
+-dsh: echo ->)<-
+
+Por que utilizar esta shell se já existem outras no mercado?
+
+O uso desta shell é destinado àqueles que desejam escrever seus scripts de automação de forma estruturada e previsível.
+
+Exemplos e explicações
+
+1. Condicional simples
+
+Bash:
+
 if [ 5 -eq 5 ]; then
     echo yes
 fi
-           dsh:
-           if (5==5)
-              print yes
-           end
-       No dsh, após a palavra chave if, deve-se sempre colocar () + comando + end, o operador == é igual, onde avalia se os dois conteúdos são iguais ou não.qqq
-      2) declaração de variáveis  + expansão 
-           bash:
-           name=’Jack’
-           age=18
-           echo $age $name
-           dsh:
 
-            set name ‘Jack’
-            set age 18 
-            print $age $name
-         Observação:
-        No bash/sh (Bourne Shell) caso a $VAR não exista, o interpretador troca o $VAR por vazio. No dsh esse comportamento acontece somente em expansões condicionais usando ?VAR ex:
-           bash/sh:
-              echo $VAR_NAO_EXISTENTE #saída 
-           dsh:
-              print ?VAR_NAO_EXISTENTE #saída  
-       3)  loop com for  - repetição de um laço.
-            bash/sh:
-                 for fruit in kiwi melancia maçã; do
-                        echo $fruit
-                 done
-           dsh: (dsh não existe for, é foreach)
-                foreach (fruit; kiwi melancia maçã)
-                         print $fruit
-                end
-           observação: após a palavra-chave foreach, deve-se colocar (IDENTIFICADOR_NOME; elementos) + comando + end. O foreach também suporta enumeração de índices ou interpolação de mapas. Ex:
-           set mapa {
-           “cidade”: “Porto Alegre”,
-           “idade”:21,
-           “nome”: “Ana Carolina dos Santos”}
-           foreach (chave, valor; $mapa)
-                      print “chave:$chave, valor:$valor”
-           end
-           foreach (index fruit; kiwi melancia maçã)
-                  print $index $fruit
-           end 
-                
-     4)  Loop com while - repetição de um laço.
-           bash/sh:
-                numero=0
-                while [ $numero -lt 10 ]; do
-                      echo $numero
-                      numero=$((numero+1))
-                 done
-          dsh:
-                  set numero = 0
-                  while ($numero<10)
-                       print $numero
-                       numero++ #ou set numero = ?($numero + 1)
-                  end
-          
-       Observação: $(()) ou ?() realiza operações de matemática ou condicional no dsh, o operador < , no contexto de condicional compara se o a é menor que b.
-      5) declarar uma função com parâmetros
-                bash/sh:
-                    function soma() {
-                    a=$1
-                    b=$2
-                    echo $((a+b))
-                    }
-                   soma 5 6 #chamada 
-                dsh:
-                   function soma(a,b)
-                         print ?($a+$b)
-                   end
-                   soma 5 6  #chamada 
-        Observação: caso uma função tenha parâmetros, o interpretador espera que o número de argumentos seja igual a dos parâmetros declarados. 
-       
-    6) switch-case:
-           bash/sh (bash/sh possuem case )
-           numero=80
-           case “$numero” in
-           80) echo sim ;;
-            *) echo nenhum ;;
-          esac
-          dsh:
-             set numero = 80
-             switch ($numero)
-             case 80:
-                 print sim
-             default:
-                  print nenhum 
-             end
-   
-               
-                   
-     
-  
-         
+D-Shell:
+
+if (5==5)
+    print yes
+end
+
+No D-Shell, após a palavra-chave "if", deve-se sempre utilizar "()" para delimitar a condição, seguida do comando e da palavra-chave "end" para encerrar o bloco.
+
+O operador "==" verifica se os dois valores são iguais.
+
+2. Declaração de variáveis e expansão
+
+Bash:
+
+name='Jack'
+age=18
+echo $age $name
+
+D-Shell:
+
+set name 'Jack'
+set age 18
+print $age $name
+
+Observação:
+
+No Bash/sh (Bourne Shell), caso uma variável como "$VAR" não exista, o interpretador substitui seu conteúdo por uma string vazia.
+
+No D-Shell, esse comportamento ocorre somente em expansões condicionais utilizando "?VAR".
+
+Exemplo:
+
+Bash/sh:
+
+echo $VAR_NAO_EXISTENTE
+
+D-Shell:
+
+print ?VAR_NAO_EXISTENTE
+
+3. Laço com foreach — repetição
+
+Bash/sh:
+
+for fruit in kiwi melancia maçã; do
+    echo $fruit
+done
+
+D-Shell:
+
+No D-Shell, não existe o laço "for"; em seu lugar, utiliza-se "foreach".
+
+foreach (fruit; kiwi melancia maçã)
+    print $fruit
+end
+
+Observação:
+
+Após a palavra-chave "foreach", deve-se informar "(IDENTIFICADOR_NOME; elementos)", seguido do comando e da palavra-chave "end" para encerrar o bloco.
+
+O "foreach" também oferece suporte à enumeração de índices e à iteração sobre mapas.
+
+Exemplos:
+
+Declaração de um mapa:
+
+set mapa {
+    "cidade": "Porto Alegre",
+    "idade": 21,
+    "nome": "Ana Carolina dos Santos"
+}
+
+Iteração sobre um mapa:
+
+foreach (chave, valor; $mapa)
+    print "chave:$chave, valor:$valor"
+end
+
+Enumeração de índices:
+
+foreach (index fruit; kiwi melancia maçã)
+    print $index $fruit
+end
+
+4. Laço com while — repetição
+
+Bash/sh:
+
+numero=0
+
+while [ $numero -lt 10 ]; do
+    echo $numero
+    numero=$((numero+1))
+done
+
+D-Shell:
+
+set numero = 0
+
+while ($numero<10)
+    print $numero
+    chset numero++ # ou set numero = ?($numero + 1)
+end
+
+Observação:
+
+"$(())" ou "?()" realiza operações matemáticas ou condicionais no D-Shell.
+
+No contexto de uma condição, o operador "<" compara se o valor à esquerda é menor que o valor à direita.
+
+5. Declaração de uma função com parâmetros
+
+Bash/sh:
+
+function soma() {
+    a=$1
+    b=$2
+    echo $((a+b))
+}
+
+soma 5 6 # Chamada da função
+
+D-Shell:
+
+function soma(a,b)
+    print ?($a+$b)
+end
+
+soma 5 6 # Chamada da função
+
+Observação:
+
+Caso uma função possua parâmetros declarados, o interpretador espera que a quantidade de argumentos fornecidos durante sua chamada seja igual à quantidade de parâmetros declarados.
+
+6. Switch-case
+
+O Bash/sh também possui suporte à estrutura "case".
+
+Bash/sh:
+
+numero=80
+
+case "$numero" in
+    80) echo sim ;;
+    *) echo nenhum ;;
+esac
+
+D-Shell:
+
+set numero = 80
+
+switch ($numero)
+    case 80:
+        print sim
+    default:
+        print nenhum
+end

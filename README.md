@@ -16,9 +16,9 @@ Installation and usage
 
 To use D-Shell, you must extract one of the available archives according to your processor architecture:
 
-- "dsh32.tar.gz" — for processors using the x86 architecture (32-bit).
-- "dsh64.tar.gz" — for processors using the x64 architecture (64-bit).
-- "dsha64.tar" — for processors using the ARM64 architecture.
+- "dshx32.tar.gz" — for processors using the x86 architecture (32-bit).
+- "dshx64.tar.gz" — for processors using the x64 architecture (64-bit).
+- "dsharm64.tar" — for processors using the ARM64 architecture.
 
 Note: All three binary packages are intended exclusively for Linux systems.
 

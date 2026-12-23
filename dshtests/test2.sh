@@ -12,3 +12,19 @@ else
 end 
 #fazendo matemática no Shell com ?() ou $(()) ($(()) é alias sintático para ?())
 echo ?($numero+4*2) 
+#criação de listas
+set lista (1 2 3) #pode criar uma lista implícita linear com  set -A lista 1 2 3
+#acessando um item tem uma lista
+echo ${lista[0]}
+#remover um item
+chset --remove 'lista[0]'
+#adicionar
+chset 'lista+=5'
+#expandir normal
+echo $lista
+#pegar índice do 0 a 1
+echo ${lista[0..1]}
+#percorrendo sobre cada item
+foreach (item; $lista)
+    echo $item
+end

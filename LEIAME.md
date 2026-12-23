@@ -13,9 +13,9 @@ Instalação e utilização
 
 Para utilizar o D-Shell, é necessário descompactar um dos arquivos disponíveis, de acordo com a arquitetura do seu processador:
 
-- "dsh32.tar.gz" — para processadores que utilizam a arquitetura x86.
-- "dsh64.tar.gz" — para processadores que utilizam a arquitetura x64.
-- "dsha64.tar" — para processadores que utilizam a arquitetura ARM64.
+- "dshx32.tar.gz" — para processadores que utilizam a arquitetura x86.
+- "dshx64.tar.gz" — para processadores que utilizam a arquitetura x64.
+- "dsharm64.tar" — para processadores que utilizam a arquitetura ARM64.
 
 Observação: Os três arquivos contendo os binários são destinados exclusivamente a sistemas Linux.
 
